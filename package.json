@@ -13,8 +13,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "marked": "^18.3.0",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
