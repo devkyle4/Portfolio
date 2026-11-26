@@ -35,7 +35,7 @@ const SOCIALS = [
 
 export default function Hero() {
   return (
-    <section id="hero" className="border-b border-black/10 pb-16 sm:pb-24">
+    <section id="hero" className="border-b border-black/10 pb-10 sm:pb-12">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <div className="lg:col-span-4 flex flex-col items-center lg:items-start">
           <div className="flex flex-col items-center text-center max-w-xs">

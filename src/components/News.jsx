@@ -7,6 +7,10 @@ const NEWS = [
     links: [{ text: 'AI and NLP for low-resource languages', href: 'https://youtu.be/CIv0n-LxW-U' }],
   },
   {
+    date: '2026',
+    text: 'Invited talk at the Africa AI Upskilling Conference.',
+  },
+  {
     date: '2025',
     text: 'Invited talk at Google Ghana on speech synthesis for Ghanaian languages.',
   },
@@ -73,7 +77,7 @@ function renderText({ text, links = [] }) {
 
 export default function News() {
   return (
-    <section id="news" className="py-16 sm:py-20 border-b border-black/10">
+    <section id="news" className="pt-8 sm:pt-10 pb-16 sm:pb-20 border-b border-black/10">
       <div className="mb-10">
         <h2 className="font-serif text-3xl sm:text-4xl font-normal">News</h2>
       </div>
