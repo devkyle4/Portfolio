@@ -77,7 +77,7 @@ function renderText({ text, links = [] }) {
 
 export default function News() {
   return (
-    <section id="news" className="pt-8 sm:pt-10 pb-16 sm:pb-20 border-b border-black/10">
+    <section id="news" className="pt-6 sm:pt-8 pb-16 sm:pb-20 border-b border-black/10">
       <div className="mb-10">
         <h2 className="font-serif text-3xl sm:text-4xl font-normal">News</h2>
       </div>
