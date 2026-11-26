@@ -1,6 +1,5 @@
 ---
 title: Hello, world
-date: 2026-11-24
 summary: A first post to kick off the blog — what I plan to write about here.
 draft: false
 ---
@@ -15,7 +14,7 @@ Welcome to my blog. This is where I'll share notes on my research, projects, and
 
 ## How posts work
 
-Each post is a Markdown file in `src/posts/`. The filename becomes the URL, so this file,
-`hello-world.md`, lives at `/blog/hello-world`.
+Each post is a folder in `src/posts/` with an `index.md` and any images it uses. The folder
+name becomes the URL, so this post, `hello-world/index.md`, lives at `/blog/hello-world`.
 
 > Set `draft: true` in the frontmatter to hide a post while you work on it.

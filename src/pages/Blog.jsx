@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { posts, formatDate } from '../lib/posts'
+import { posts } from '../lib/posts'
 
 export default function Blog() {
   useEffect(() => {
@@ -22,10 +22,7 @@ export default function Blog() {
         <div className="max-w-4xl divide-y divide-black/10 border-t border-black/10">
           {posts.map((post) => (
             <article key={post.slug} className="py-8">
-              {post.date && (
-                <p className="text-xs uppercase tracking-widest text-black/50">{formatDate(post.date)}</p>
-              )}
-              <h2 className="font-serif text-2xl sm:text-3xl font-normal mt-2 leading-snug">
+              <h2 className="font-serif text-2xl sm:text-3xl font-normal leading-snug">
                 <Link to={`/blog/${post.slug}`} className="hover:underline underline-offset-4">
                   {post.title}
                 </Link>

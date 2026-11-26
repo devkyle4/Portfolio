@@ -1,7 +1,19 @@
-import { marked } from 'marked'
+import { Marked } from 'marked'
 
-// Every Markdown file in src/posts becomes a post. The filename (minus .md) is the URL slug.
-const files = import.meta.glob('../posts/*.md', { query: '?raw', import: 'default', eager: true })
+// Each post is a folder: src/posts/my-post/index.md, with its images alongside.
+// The folder name is the slug, so that post lives at /blog/my-post.
+const files = import.meta.glob('../posts/*/index.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
+
+// Images anywhere under src/posts, mapped to their final built URL so Vite bundles and fingerprints them.
+const images = import.meta.glob('../posts/**/*.{png,jpg,jpeg,webp,avif,gif,svg,PNG,JPG,JPEG,WEBP,AVIF,GIF,SVG}', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+})
 
 function parseFrontmatter(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/)
@@ -17,29 +29,55 @@ function parseFrontmatter(raw) {
   return { data, body: match[2] }
 }
 
+// Resolves "./photo.jpg" or "images/photo.jpg" against the post's folder, e.g. "../posts/my-post/photo.jpg".
+function resolvePath(baseDir, href) {
+  const parts = baseDir.split('/')
+  for (const segment of href.split('/')) {
+    if (segment === '' || segment === '.') continue
+    if (segment === '..') parts.pop()
+    else parts.push(segment)
+  }
+  return parts.join('/')
+}
+
+function isRelative(href) {
+  return !/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(href)
+}
+
+function renderMarkdown(body, baseDir) {
+  const marked = new Marked({
+    walkTokens(token) {
+      if (token.type !== 'image' || !isRelative(token.href)) return
+      let href = token.href
+      try {
+        href = decodeURI(href)
+      } catch {
+        // leave malformed escapes as written
+      }
+      const url = images[resolvePath(baseDir, href)]
+      if (url) token.href = url
+      else if (import.meta.env.DEV) console.warn(`[blog] image not found: "${token.href}" in ${baseDir}`)
+    },
+  })
+  return marked.parse(body).replace(/<img /g, '<img loading="lazy" ')
+}
+
 export const posts = Object.entries(files)
   .map(([path, raw]) => {
-    const slug = path.split('/').pop().replace(/\.md$/, '')
+    const slug = path.split('/').at(-2)
+    const baseDir = path.slice(0, path.lastIndexOf('/'))
     const { data, body } = parseFrontmatter(raw)
     return {
       slug,
       title: data.title || slug,
-      date: data.date || '',
       summary: data.summary || '',
       draft: data.draft === 'true',
-      html: marked.parse(body),
+      html: renderMarkdown(body, baseDir),
     }
   })
   .filter((post) => !post.draft)
-  .sort((a, b) => b.date.localeCompare(a.date))
+  .sort((a, b) => a.title.localeCompare(b.title))
 
 export function getPost(slug) {
   return posts.find((post) => post.slug === slug)
-}
-
-export function formatDate(date) {
-  if (!date) return ''
-  const d = new Date(`${date}T00:00:00`)
-  if (Number.isNaN(d.getTime())) return date
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 }

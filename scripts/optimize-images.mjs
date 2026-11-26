@@ -1,5 +1,6 @@
 // Resizes and compresses images dropped into src/assets/media/ (including
-// its volunteering/ and other/ subfolders) and src/assets/profile/. Runs automatically before `npm run dev` and
+// its volunteering/ and other/ subfolders), src/assets/profile/, and any
+// folder under src/posts/ (blog post images). Runs automatically before `npm run dev` and
 // `npm run build` (see predev/prebuild in package.json), so any photo
 // you add gets optimized without a manual step.
 //
@@ -22,6 +23,23 @@ const TARGETS = [
   { dir: path.join(root, 'src/assets/media/other'), maxWidth: 1800, quality: 82 },
   { dir: path.join(root, 'src/assets/profile'), maxWidth: 1000, quality: 85 },
 ]
+
+// Blog posts can keep images in their own folders (src/posts/my-post/), at any depth.
+async function postTargets(dir) {
+  let entries
+  try {
+    entries = await readdir(dir, { withFileTypes: true })
+  } catch {
+    return []
+  }
+  const targets = [{ dir, maxWidth: 1600, quality: 82 }]
+  for (const entry of entries) {
+    if (entry.isDirectory()) targets.push(...(await postTargets(path.join(dir, entry.name))))
+  }
+  return targets
+}
+
+TARGETS.push(...(await postTargets(path.join(root, 'src/posts'))))
 
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif'])
 const SKIP_IF_UNDER_BYTES = 400 * 1024

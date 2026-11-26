@@ -35,10 +35,11 @@ const PUBLICATIONS = [
     status: 'presented',
   },
   {
-    title: 'Detailed Report on Diabetes Explainability: Interpretable ML on a Ghanaian Clinical Dataset using SHAP.',
+    title:
+      'Exploring the Efficacy of Machine Learning and Deep Learning in Diabetes Prediction: A Comparative Analysis and AI Explainability.',
     authors: 'Kwasi, E., et al.',
-    source: 'Independent research report.',
-    href: '#',
+    source: 'Preprint, ResearchGate.',
+    href: 'https://www.researchgate.net/publication/408918975_Exploring_the_Efficacy_of_Machine_Learning_and_Deep_Learning_in_Diabetes_Prediction_A_Comparative_Analysis_and_AI_Explainability',
   },
 ]
 
