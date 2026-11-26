@@ -21,6 +21,16 @@ const NEWS = [
   },
   {
     date: '2024',
+    text: 'New preprint! With Dr. Rose-Mary.',
+    links: [
+      {
+        text: 'New preprint',
+        href: 'https://www.researchgate.net/publication/408918975_Exploring_the_Efficacy_of_Machine_Learning_and_Deep_Learning_in_Diabetes_Prediction_A_Comparative_Analysis_and_AI_Explainability',
+      },
+    ],
+  },
+  {
+    date: '2024',
     text: 'Poster presentation on explainable ML on Ghanaian clinical data at Deep Learning IndabaX Ghana.',
     links: [
       {

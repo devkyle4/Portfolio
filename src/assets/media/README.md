@@ -5,10 +5,10 @@ of the two category folders and they'll automatically show up in the Media
 section of the site — no code changes needed.
 
 - `volunteering/` — shown under the **Volunteering** heading.
-- `other/` — shown under the **Other** heading.
+- `research/` — shown under the **Research** heading.
 
 Images left directly in this folder (not in a subfolder) are shown under
-**Other**. A heading is hidden when its folder has no images.
+**Research**. A heading is hidden when its folder has no images.
 
 - **Caption**: taken from the filename. `robot-arm-demo.jpg` becomes
   "Robot Arm Demo". Rename the file to change the caption.

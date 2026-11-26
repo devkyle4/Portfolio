@@ -1,16 +1,16 @@
 import { ImagePlaceholderIcon } from './icons'
 
-// Drop image files into src/assets/media/volunteering/ or src/assets/media/other/ —
+// Drop image files into src/assets/media/volunteering/ or src/assets/media/research/ —
 // they show up here automatically under that heading. Images left directly in
-// src/assets/media/ are shown under "Other". See src/assets/media/README.md.
+// src/assets/media/ are shown under "Research". See src/assets/media/README.md.
 const mediaModules = import.meta.glob(
   '../assets/media/**/*.{png,jpg,jpeg,webp,gif,avif,PNG,JPG,JPEG,WEBP,GIF,AVIF}',
   { eager: true, import: 'default' },
 )
 
 const CATEGORIES = [
+  { id: 'research', title: 'Research' },
   { id: 'volunteering', title: 'Volunteering' },
-  { id: 'other', title: 'Other' },
 ]
 
 const ROTATIONS = ['-rotate-3', 'rotate-2', 'rotate-1', '-rotate-2', 'rotate-3', '-rotate-1']
@@ -25,7 +25,7 @@ function toCaption(path) {
 }
 
 function toCategory(path) {
-  return path.includes('/media/volunteering/') ? 'volunteering' : 'other'
+  return path.includes('/media/volunteering/') ? 'volunteering' : 'research'
 }
 
 const mediaGroups = CATEGORIES.map((category) => ({
@@ -52,7 +52,7 @@ export default function Media() {
   return (
     <section id="media" className="py-16 sm:py-20 border-b border-black/10">
       <div className="mb-10">
-        <h2 className="font-serif text-3xl sm:text-4xl font-normal">Media</h2>
+        <h2 className="font-serif text-3xl sm:text-4xl font-normal">Media (Research and Volunteering)</h2>
       </div>
 
       {hasUploads ? (
@@ -62,18 +62,18 @@ export default function Media() {
               <h3 className="font-serif italic text-xl sm:text-2xl mb-6 sm:mb-8 pb-2 border-b border-black/10">
                 {group.title}
               </h3>
-              <div className="columns-2 sm:columns-3 lg:columns-4 gap-6 sm:gap-8">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
                 {group.items.map((item, index) => (
                   <figure
                     key={item.url}
-                    className={`relative mb-6 sm:mb-8 break-inside-avoid bg-white border border-black/15 p-2 pb-3 shadow-sm transition-transform duration-300 hover:z-10 hover:scale-105 hover:rotate-0 hover:shadow-xl ${ROTATIONS[index % ROTATIONS.length]}`}
+                    className={`relative bg-white border border-black/15 p-2 pb-3 shadow-sm transition-transform duration-300 hover:z-10 hover:scale-105 hover:rotate-0 hover:shadow-xl ${ROTATIONS[index % ROTATIONS.length]}`}
                   >
-                    <div className="overflow-hidden bg-black/5">
+                    <div className="aspect-[4/3] overflow-hidden bg-black/5">
                       <img
                         src={item.url}
                         alt={item.caption}
                         loading="lazy"
-                        className="w-full h-auto object-cover"
+                        className="w-full h-full object-cover"
                       />
                     </div>
                     <figcaption className="flex items-baseline justify-between gap-2 text-[10px] pt-2">
